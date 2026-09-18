@@ -4,7 +4,7 @@
 
 #### Video
 
-* Connect Xbox to an HDMI 2.1 port with a good quality cable.
+* Connect Xbox to an HDMI 2.1 port with a good-quality cable.
 * In Xbox Settings -> General -> TV & display options:
   - Set 4K120 or the maximum your TV can support. HDR only works when the Xbox is outputting 4K.
   - Device control: enable any CEC options you want.
@@ -15,13 +15,13 @@
     - Color depth: 30 bits per pixel (10-bit)
     - Color space: Standard
 
-These settings should have already put your TV into Game Mode, but make sure it's in that mode before continuing. All TV settings will be from an LG CX, please feel free to add info about other TV brands.
+These settings should have already put your TV into Game Mode, but make sure it's in that mode before continuing. All TV settings will be from an LG CX. Please feel free to add info about other TV brands.
 
 Go into Xbox's "Calibrate HDR for games" menu.
 
-Go to TV picture settings for HDR Game Mode. Find "Dynamic Tone Mapping" (LG: Picture Mode Settings -> Advanced Controls) and select HGiG. This option probably only appears in game mode. If you don't have this option, lookup the peak brightness for your TV on rtings.com and set that value. While you're in settings, make sure Picture Options -> Black Level is set to Auto
+Go to TV picture settings for HDR Game Mode. Find "Dynamic Tone Mapping" (LG: Picture Mode Settings -> Advanced Controls) and select HGiG. This option probably only appears in game mode. If you don't have this option, look up the peak brightness for your TV on rtings.com and set that value. While you're in settings, make sure Picture Options -> Black Level is set to Auto.
 
-Press Next for the Minimum Luminance screen. Press RB+RT+LB+LT on the controller to display the actual nits values being displayed in the upper-right. Follow the instructions to set Min, Max, and Max Full Frame values. On my CX, the values are 0, 800, 800. Select Done, the TV should go back to SDR Game Mode.
+Press Next for the Minimum Luminance screen. Press RB+RT+LB+LT on the controller to display the actual nits values being displayed in the upper-right. Follow the instructions to set Min, Max, and Max Full Frame values. On my CX, the values are 0, 800, 800. Select Done. The TV should go back to SDR Game Mode.
 
 In picture settings for SDR Game Mode, make sure Picture Options -> Black Level is set to Auto.
 
@@ -45,7 +45,7 @@ In picture settings for SDR Game Mode, make sure Picture Options -> Black Level 
     - Color depth: if using HDR: 30 bits per pixel (10-bit), otherwise 8-bit.
     - Color space: Standard
 
-ALLM may have set your TV to Game Mode, if not, you may need to manually switch to it.
+ALLM may have set your TV to Game Mode. If not, you may need to manually switch to it.
 
 #### Audio
 
@@ -55,7 +55,7 @@ ALLM may have set your TV to Game Mode, if not, you may need to manually switch 
   
 #### Networking
 
-Gigabit ethernet is strongly recommended. If you must use wifi, try to have your access point within line-of-sight of the console. Your host PC must be wired. The performance graphs can be used to get a sense of wifi vs. wired quality. 
+Gigabit Ethernet is strongly recommended. If you must use Wi-Fi, try to have your access point within line of sight of the console. Your host PC must be wired. The performance graphs can be used to get a sense of Wi-Fi vs. wired quality. 
 
 ## **Moonlight Host Settings** (after pairing, Start -> Host Settings)
 
@@ -69,7 +69,7 @@ Moonlight will choose a default bitrate based on resolution and FPS that should 
 
 #### Audio
 
-Stereo, 5.1, and 7.1 should match the system audio output. If using surround sound with Xbox connected to your TV, you must enable eARC in your TV and AVR/sound bar because of the additional bandwidth needed for LPCM audio. use Stereo if you have any problems.
+Stereo, 5.1, and 7.1 should match the system audio output. If using surround sound with Xbox connected to your TV, you must enable eARC in your TV and AVR/sound bar because of the additional bandwidth needed for LPCM audio. Use Stereo if you have any problems.
 
 Play Audio on Host PC: check this if using Stereo, and uncheck for surround. When unchecked, the server will use Steam speakers instead of the default audio device.
 
@@ -101,11 +101,11 @@ Leave this checked and stats unchecked. It will be grayed out, but when showing 
 
 #### Audio buffer
 
-Select the desired audio buffer size from 10ms to 50ms (default 30ms). It is a trade-off between low lateency and audio glitches and dropouts. 10ms requires a very stable network. If you experience any audio glitches, raise the buffer one notch in the Quick Menu.
+Select the desired audio buffer size from 10ms to 50ms (default 30ms). It is a trade-off between low latency and audio glitches and dropouts. 10ms requires a very stable network. If you experience any audio glitches, raise the buffer one notch in the Quick Menu.
 
 Audio latency when streaming is affected by the host & client audio and network stacks, the TV/AVR/sound bar audio latency, and this audio buffer. Total audio latency is difficult to measure and will be much higher than this value. Latency above 150ms is not uncommon. 
 
-The lowest latency on Xbox is usually found by connecting headphones to the controller 3.5mm jack, or by using a dongle-based wireless headset. Be careful with the volume of the headset audio when using headphones. 
+The lowest latency on Xbox is usually found by connecting headphones to the controller’s 3.5mm jack, or by using a dongle-based wireless headset. Be careful with the volume of the headset audio when using headphones. 
 
 ## **Quick Menu**
 
@@ -131,7 +131,7 @@ Press B to dismiss the keyboard.
 
 ### _Other Actions_
 
-This menu lets you send the Xbox button press to Steam for example. Toggle HDR sends the Win-Alt-B combo to toggle HDR<->SDR. 
+This menu lets you send the Xbox button press to Steam, for example. Toggle HDR sends the Win-Alt-B combo to toggle HDR<->SDR. 
 
 _Reset Decoder_ can be used if there are any compression artifacts. This option also resets the frame pacer and flushes the frame queue.
 
