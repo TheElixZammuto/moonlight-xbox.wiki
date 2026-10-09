@@ -57,6 +57,8 @@ ALLM may have set your TV to Game Mode. If not, you may need to manually switch 
 
 Gigabit Ethernet is strongly recommended. If you must use Wi-Fi, try to have your access point within line of sight of the console. Your host PC must be wired. The performance graphs can be used to get a sense of Wi-Fi vs. wired quality. 
 
+If your host uses a 2.5Gb or higher network card, be aware that this can cause streaming problems at high bitrates due to the speed difference between host and client. If you have any packet loss, try forcing your host to 1Gb in Device Manager -> NIC -> Advanced -> Speed & Duplex. 
+
 ## **Moonlight Host Settings** (after pairing, Start -> Host Settings)
 
 #### Resolution/FPS
