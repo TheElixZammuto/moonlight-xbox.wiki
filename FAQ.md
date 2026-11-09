@@ -67,7 +67,7 @@ If your host uses a 2.5Gb or higher network card, be aware that this can cause s
 
 #### Bitrate
 
-Moonlight will choose a default bitrate based on resolution and FPS that should work well. Higher bitrates can be used, but above 300Mbps you may start to experience packet loss. This number will be lower on the slower consoles. A good number to try with 4K120 HEVC is 150Mbps.
+Moonlight will choose a default bitrate based on resolution and FPS that should work well. Higher bitrates can be used, but above 300Mbps you may start to experience packet loss with HEVC. This number will be lower on the slower consoles. A good number to try with 4K120 HEVC is 150Mbps. For PyroWave, the slider allows values up to 1000Mbps, but the recommended bitrate for 4K120 4:4:4 is 800Mbps. Some headroom needs to be left for audio, input, and other overhead. 
 
 #### Audio
 
@@ -81,7 +81,7 @@ No App will show Desktop and other app items, or you can choose one to start it 
 
 #### Video Codecs
 
-HEVC (H.265) should be used in most cases. H.264 can be used if you have problems, but only supports SDR and is limited to 1080p60.
+HEVC (H.265) should be used in most cases. H.264 can be used if you have problems, but only supports SDR and is limited to 1080p60. If your server supports PyroWave, additional options will be available for 4:2:0 and 4:4:4 PyroWave. Choosing a codec will adjust the bitrate to the recommended value for the chosen resolution and FPS. 
 
 #### Enable HDR
 
@@ -157,8 +157,27 @@ Stop streaming, or stop and close the server's session.
 
 ## **Stats & Graphs**
 
-TODO
+The following stats are displayed:
+
+* Video stream: Resolution, FPS, codec, bit depth, SDR/HDR
+* Bitrate: Average video bitrate in Mbps, plus the peak bitrate within the last 10 seconds.
+* Incoming frame rate from network: raw framerate from the server. A properly configured server will limit itself and send frames no faster than the Xbox's refresh rate (59.94 or 119.88).
+* Decoding frame rate: Rate of frames being decoded. Should always match the incoming rate.
+* Rendering frame rate: Either the decoding frame rate (immediate frame pacing) or the max refresh rate (display-locked). A discrepancy in any of the framerate numbers can indicate problems such as a bitrate that is too high, a resolution/FPS that an older Xbox cannot handle, etc.
+* Host processing latency: This number represents the encoding time from the host GPU. A high number here is not necessarily cause for alarm, as long as you are receiving the correct framerate, the host is keeping up. If this is high and the incoming FPS is too low, check for the following common causes: NVENC presets above P1 or other non-default encoder settings. Steam Recording, Game Bar Recording, OBS, or other apps using the GPU encoder.
+* Packets/sec: the total number of UDP video packets being processed in one second. Lost/Recovered shows the number of packets in the last 60s that didn't arrive, and those that could be recovered through Forward Error Correction (FEC). If these numbers are not zero, you have a network problem that needs to be addressed. If PyroWave shows high numbers here, check that your host NIC is set to 1.0 Gbps and not 2.5 or higher. 
+* Frames dropped by your network connection: any packet loss is shown here. Any dropped frames causes Moonlight to request a new keyframe from the server, a slow process. Using Ethernet should eliminate all dropped packets. If you have packet loss on a wired network, check all cabling and reboot network switches. It's possible to cover for a small amount of packet loss (< 5-10%) through raising the server's FEC (forward error correction) percentage. Use iperf3 to measure network performance in more detail. Be sure to test in [UDP mode](https://oneuptime.com/blog/post/2026-03-20-test-udp-throughput-iperf3/view) in order to better simulate Moonlight's network traffic.
+* Frames dropped due to network jitter: Despite the word network, this stat reports packets dropped for any reason by the frame pacer. The usual reason the pacer drops frames is when receiving frames faster than they can be rendered. Try resetting the decoder/frame queue/pacer by using the Reset Decoder quick menu option.
+* Average network latency: a very rough estimate of network ping. A wired network should generally never show more than 1ms here with 0 variance. Wi-Fi will be significantly higher and more variable, and will directly affect all other frame-related stats.
+* Average reassembly/decoding time: reassembly is the CPU cost to piece together the dozens of UDP packets for each frame, check them for errors, and deliver this to the decoder. Decoding time is the CPU cost of passing the frame to the GPU for actual decoding. For PyroWave, the additional GPU decoding time is shown. PyroWave uses a lot of packets and has a higher reassembly time than other codecs. Use a lower bitrate if the number seems too high. Typical numbers for Xbox Series X @ 800Mbps is around 6.5ms reassembly, 0.5ms CPU, 1.8ms GPU. Don't add these numbers together or compare them to other platforms which may not track data the same way.
+* Average frames in queue: The frame queue holds 1-3 frames after they have been decoded and are waiting to be displayed. The ideal state is a value of 1.0, meaning a frame is always ready as soon as it's needed, and the incoming framerate is not exceeding the capability of the Xbox. If you use Apollo, this number will be higher than 1.0 because Apollo lacks support for Xbox. You should consider switching to another server. Sometimes this value can report a higher value, and the best way to deal with this is to stream something that isn't at max framerate. Any lower framerate will quickly clear the frame queue. You can also use the quick menu's Reset Decoder feature to flush the queue. Changing frame pacing modes may also help.
+* Average frame queue/render/present delay: This line reports the following timings:
+  * Time a frame spent in the frame queue. This is from the end of decoding until the frame is pulled out of the queue by the renderer.
+  * Render: Time spent drawing the frame, including the stats, graphs, and log overlays. 
+  * Present Delay: This value is how long a frame takes from the Present API call until being shown on the display. It is usually about 1 frame. 
 
 ## **Frame pacing modes**
 
-TODO
+* Immediate: This is the default frame pacer on Xbox Series and provides the lowest latency at any framerate. Incoming frames are presented at the next available frame interval (8.34ms for 120hz, 16.68ms at 60hz). When receiving the maximum 119.88fps from a compatible server (i.e. not Apollo), this should result in perfect pacing with no dropped frames. At lower framerates, some minor stutter is unavoidable, as this mode optimizes for the lowest latency. When possible, try to run games at or above 120fps. The ideal stream should show all graphs (except bitrate) as a flat line.
+
+* Display-locked: Default for Xbox One. This pacer always renders at the output refresh rate, so it will always deliver 119.88fps regardless of incoming framerate. It uses the incoming timestamps from the host to choose the best time to display each frame. When there aren't enough frames, it will repeat the previous frame. This mode may produce a smoother stream for variable framerates as well as situations such as 24fps within 60fps (3:2 pulldown). This mode can have slightly higher latency.
